@@ -1,0 +1,141 @@
+---
+import '../styles/app.css';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'PusatData Indonesia — Satu Pintu Data Publik Live RI & Global',
+  url: 'https://data.farkhanmaul.id/',
+  applicationCategory: 'ReferenceApplication',
+  inLanguage: 'id',
+  author: { '@type': 'Person', name: 'M. Farkhan Maulana', url: 'https://farkhanmaul.id/' },
+};
+---
+
+<!doctype html>
+<html lang="id" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PusatData Indonesia — Data Publik Live BPS RI, World Bank, FRED &amp; BMKG</title>
+    <meta
+      name="description"
+      content="Portal satu pintu data publik resmi secara live: 549 wilayah BPS RI (Indikator Strategis & Berita Resmi Statistik), makroekonomi Indonesia (World Bank), acuan global (FRED), dan peringatan gempa BMKG."
+    />
+    <link rel="canonical" href="https://data.farkhanmaul.id/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:title" content="PusatData Indonesia — Data Publik Live BPS RI, World Bank, FRED & BMKG" />
+    <meta property="og:description" content="100% data live resmi dari API BPS RI (549 wilayah), World Bank, FRED, dan BMKG tanpa data rekayasa." />
+    <meta property="og:url" content="https://data.farkhanmaul.id/" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="" width="26" height="26" />
+          <span>PusatData Indonesia</span>
+          <span class="brand-tag">100% Live Official APIs</span>
+        </a>
+        <div class="footer-links">
+          <a class="btn" href="https://pantauuang.farkhanmaul.id">PantauUang</a>
+          <a class="btn" href="https://pantauweb.farkhanmaul.id">PantauWeb</a>
+          <button type="button" class="btn" id="theme-btn">🌙 Gelap</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div>
+          <h1>PusatData Indonesia</h1>
+          <p class="hero-sub">
+            Satu pintu visualisasi dan rilis data publik Indonesia secara <strong>real-time</strong> langsung dari API resmi instansi (BPS RI, World Bank, Federal Reserve FRED, dan BMKG) lewat proxy edge Cloudflare.
+          </p>
+        </div>
+        <div class="source-badges">
+          <span class="badge">BPS RI · 549 Wilayah</span>
+          <span class="badge badge-green">World Bank IDN</span>
+          <span class="badge">FRED Macro</span>
+          <span class="badge badge-red">BMKG Live</span>
+        </div>
+      </section>
+
+      <section class="grid-2" aria-label="Grafik makroekonomi resmi">
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Makroekonomi Indonesia (World Bank)</h2>
+              <div class="mono muted" id="wb-latest">Memuat...</div>
+            </div>
+            <select id="wb-select" class="select" aria-label="Pilih indikator World Bank Indonesia">
+              <option value="NY.GDP.MKTP.KD.ZG">Pertumbuhan PDB (%)</option>
+              <option value="FP.CPI.TOTL.ZG">Inflasi IHK Tahunan (%)</option>
+              <option value="SL.UEM.TOTL.ZS">Tingkat Pengangguran (%)</option>
+              <option value="IT.NET.USER.ZS">Pengguna Internet (% Populasi)</option>
+            </select>
+          </div>
+          <div id="chart-wb" class="chart-box"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Indikator Acuan Global (FRED)</h2>
+              <div class="mono muted" id="fred-latest">Memuat...</div>
+            </div>
+            <select id="fred-select" class="select" aria-label="Pilih seri makro FRED">
+              <option value="FEDFUNDS">Suku Bunga The Fed (FEDFUNDS)</option>
+              <option value="DGS10">US Treasury 10Y Yield (DGS10)</option>
+              <option value="DCOILWTICO">Minyak Mentah WTI (USD/barel)</option>
+              <option value="UNRATE">Pengangguran AS (UNRATE)</option>
+            </select>
+          </div>
+          <div id="chart-fred" class="chart-box"></div>
+          <p class="muted" id="fred-note" style="margin:8px 0 0;font-size:0.8rem"></p>
+        </article>
+      </section>
+
+      <section class="panel" aria-labelledby="bps-heading">
+        <div class="panel-head">
+          <div>
+            <h2 id="bps-heading" class="panel-title">Badan Pusat Statistik (BPS RI) — Indikator Strategis &amp; BRS Terbaru</h2>
+            <div class="mono muted" id="bps-domain-count">Memuat 549 wilayah resmi BPS...</div>
+          </div>
+          <select id="bps-domain" class="select" aria-label="Pilih wilayah BPS RI">
+            <option value="0000">0000 — Pusat (Nasional)</option>
+          </select>
+        </div>
+
+        <div class="cards-3" id="bps-indicators" style="margin-bottom:16px"></div>
+
+        <h3 style="margin:0 0 10px;font-size:0.95rem">Berita Resmi Statistik (BRS) Terbaru</h3>
+        <ul class="list-clean" id="bps-press"></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="bmkg-heading">
+        <div class="panel-head">
+          <h2 id="bmkg-heading" class="panel-title">BMKG — Pemantauan Gempa Terkini (M &ge; 5.0 &amp; Terbaru)</h2>
+          <span class="mono muted">Sumber langsung: data.bmkg.go.id</span>
+        </div>
+        <div id="bmkg-latest"></div>
+        <ul class="list-clean" id="bmkg-list"></ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-row">
+        <span>Dikembangkan oleh <strong>M. Farkhan Maulana</strong> · 100% Data Live Resmi (BPS RI · World Bank · FRED · BMKG) · Astro 7 + Apache ECharts 6.</span>
+        <div class="footer-links">
+          <a href="https://farkhanmaul.id">farkhanmaul.id</a>
+          <a href="https://farkhanmaul.id/work/">Kerja Sama</a>
+          <a href="https://github.com/farkhanmaul/pusatdata-indonesia" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../scripts/app.ts"></script>
+  </body>
+</html>
