@@ -242,5 +242,5 @@ window.addEventListener('resize', () => {
 loadBpsDomains();
 loadBpsDomainData('0000');
 loadWorldBank('NY.GDP.MKTP.KD.ZG');
-loadFred('FEDFUNDS');
+loadFred('USDIDR');
 loadBmkg();
