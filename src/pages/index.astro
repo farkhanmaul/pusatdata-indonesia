@@ -86,12 +86,14 @@ const schema = {
               <h2 class="panel-title">Indikator Acuan Global (FRED)</h2>
               <div class="mono muted" id="fred-latest">Memuat...</div>
             </div>
-            <select id="fred-select" class="select" aria-label="Pilih seri makro FRED">
-              <option value="FEDFUNDS">Suku Bunga The Fed (FEDFUNDS)</option>
-              <option value="USDIDR">Kurs USD / IDR (ECB Frankfurter)</option>
-              <option value="DGS10">US Treasury 10Y Yield (DGS10)</option>
-              <option value="DCOILWTICO">Minyak Mentah WTI (USD/barel)</option>
-              <option value="UNRATE">Pengangguran AS (UNRATE)</option>
+            <select id="fred-select" class="select" aria-label="Pilih seri makro global dan kurs">
+              <option value="USDIDR">Kurs USD / IDR (Live ECB)</option>
+              <option value="SGDIDR">Kurs SGD / IDR (Live ECB)</option>
+              <option value="EURIDR">Kurs EUR / IDR (Live ECB)</option>
+              <option value="FEDFUNDS">Suku Bunga The Fed (FRED)</option>
+              <option value="DGS10">US Treasury 10Y Yield (FRED)</option>
+              <option value="DCOILWTICO">Minyak Mentah WTI (FRED)</option>
+              <option value="UNRATE">Pengangguran AS (FRED)</option>
             </select>
           </div>
           <div id="chart-fred" class="chart-box"></div>
